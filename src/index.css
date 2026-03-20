@@ -1,0 +1,138 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    @apply scroll-smooth;
+  }
+  body {
+    @apply bg-background font-body text-text-primary antialiased;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-headline font-bold;
+  }
+  h1 { @apply text-4xl md:text-5xl lg:text-6xl leading-[1.1]; }
+  h2 { @apply text-3xl md:text-4xl lg:text-5xl leading-[1.16]; }
+  h3 { @apply text-2xl md:text-3xl lg:text-4xl; }
+  h4 { @apply text-xl md:text-2xl lg:text-3xl; }
+}
+
+@layer components {
+  .container-custom {
+    @apply container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl;
+  }
+
+  .section {
+    @apply py-16 md:py-24 lg:py-32;
+  }
+
+  .nav-link {
+    @apply text-text-secondary font-medium transition-colors duration-base hover:text-primary-500 relative py-1;
+  }
+
+  .nav-link::after {
+    @apply content-[''] absolute bottom-0 left-0 w-0 h-0.5 bg-primary-500 transition-all duration-base;
+  }
+
+  .nav-link.active {
+    @apply text-primary-500;
+  }
+
+  .nav-link.active::after {
+    @apply w-full;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg font-cta font-bold transition-all duration-base cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-primary {
+    @apply bg-primary-500 text-surface shadow-subtle hover:bg-primary-600 hover:shadow-hover hover:-translate-y-0.5 active:translate-y-0 active:shadow-medium;
+  }
+
+  .btn-secondary {
+    @apply bg-secondary-600 text-surface shadow-subtle hover:bg-secondary-700 hover:shadow-hover hover:-translate-y-0.5;
+  }
+
+  .btn-outline {
+    @apply bg-transparent border-2 border-primary-500 text-primary-500 hover:bg-primary-50;
+  }
+
+  .btn-ghost {
+    @apply text-text-secondary hover:text-primary-500 hover:bg-primary-50;
+  }
+
+  .card {
+    @apply bg-surface rounded-2xl shadow-medium p-6 md:p-8;
+  }
+
+  .card-interactive {
+    @apply bg-surface rounded-2xl shadow-medium p-6 transition-all duration-base hover:shadow-hover hover:-translate-y-1;
+  }
+
+  .badge {
+    @apply inline-flex items-center px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider;
+  }
+
+  .badge-primary {
+    @apply bg-primary-100 text-primary-700;
+  }
+
+  .badge-secondary {
+    @apply bg-secondary-100 text-secondary-600;
+  }
+
+  .badge-success {
+    @apply bg-success-100 text-success-700;
+  }
+
+  .skill-bar {
+    @apply h-2 w-full bg-accent-100 rounded-full overflow-hidden;
+  }
+
+  .skill-progress {
+    @apply h-full bg-gradient-to-r from-primary-500 to-secondary-600 rounded-full transition-all duration-slow ease-out;
+  }
+
+  .timeline-item {
+    @apply relative pl-8 pb-12 last:pb-0;
+  }
+
+  .timeline-item::before {
+    @apply content-[''] absolute left-0 top-0 w-0.5 h-full bg-accent-300;
+  }
+
+  .timeline-item:last-child::before {
+    @apply h-12;
+  }
+
+  .text-gradient {
+    @apply bg-gradient-to-r from-primary-500 to-secondary-600 bg-clip-text text-transparent;
+  }
+}
+
+/* Custom Animations */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.9); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.fade-in { animation: fadeIn 0.6s ease-out forwards; }
+.slide-up { animation: slideUp 0.6s ease-out forwards; }
+.scale-in { animation: scaleIn 0.6s ease-out forwards; }
+
+.stagger-delay-1 { animation-delay: 0.1s; }
+.stagger-delay-2 { animation-delay: 0.2s; }
+.stagger-delay-3 { animation-delay: 0.3s; }

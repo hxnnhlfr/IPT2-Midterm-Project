@@ -1,33 +1,15 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hannah Portfolio</title>
-    <link rel="stylesheet" href="./css/main.css">
-    <script>
-        // Redirect to homepage after a brief delay
-        setTimeout(function() {
-            window.location.href = 'pages/homepage.html';
-        }, 100);
-    </script>
-  
-  <script type="module" async src="https://static.rocket.new/rocket-web.js?_cfg=https%3A%2F%2Fhannahpor9090back.builtwithrocket.new&_be=https%3A%2F%2Fapplication.rocket.new&_v=0.1.12"></script>
-  <script type="module" defer src="https://static.rocket.new/rocket-shot.js?v=0.0.2"></script>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hannah C. Alfaro - Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Source+Sans+3:wght@400;600&family=JetBrains+Mono&display=swap" rel="stylesheet">
   </head>
-<body>
-    <div class="loading-container">
-        <h1>Welcome to Hannah's Portfolio</h1>
-        <p>Redirecting to homepage...</p>
-        <div class="loading-spinner"></div>
-    </div>
-    
-    <!-- Fallback link in case JavaScript is disabled -->
-    <noscript>
-        <div class="no-script">
-            <p>JavaScript is disabled. Please <a href="pages/homepage.html">click here</a> to continue to the homepage.</p>
-        </div>
-    </noscript>
-<script id="dhws-dataInjector" src="/public/dhws-data-injector.js"></script>
-</body>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
 </html>
